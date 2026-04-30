@@ -1,0 +1,11 @@
+SOLID principle(s) are being violated:
+
+Liskov Substitution Principle
+
+Design problem:
+
+The problem appears in the original design because Wall inherits from GameEntity, but it cannot behave correctly as a movable entity. In the original code, MovementSystem accepts any GameEntity and calls Move() on it. This works for Player, but it fails for Wall because Wall overrides Move() by throwing an exception. This breaks LSP because a subclass should be able to replace its base class without breaking the program. In this case, Wall cannot safely replace GameEntity inside MovementSystem.
+
+Justification:
+
+The refactor removes the Move() method from the base entity and places movement behavior into the IMovable interface. Only classes that can really move implement that interface. Player implements IMovable, while Wall does not. MovementSystem now depends on IMovable instead of GameEntity, so only movable objects can be passed into it. This is better because it prevents invalid substitutions, avoids runtime exceptions, and makes the design clearer and easier to extend.

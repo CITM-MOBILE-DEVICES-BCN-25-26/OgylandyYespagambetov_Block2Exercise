@@ -1,0 +1,11 @@
+SOLID principle(s) are being violated:
+
+OCP (Open/Closed Principle)
+
+Design problem:
+
+The problem appears in the ApplySkill() method of the original SkillSystem class. It uses a switch statement with hardcoded string values such as "Fire", "Ice", and "Poison" to decide how the damage should be modified. Because of this, every time a new skill is added, the existing SkillSystem code must be modified.
+
+Justification:
+
+The refactor uses an ISkill interface and moves the damage logic of each skill into its own class: FireSkill, IceSkill, and PoisonSkill. The SkillSystem class now works with the abstraction ISkill instead of checking string values in a switch. This solution is better because the system is now open to extension and closed to modification. If a new skill is needed later, it is enough to create a new class that implements ISkill without changing the existing SkillSystem class. This makes the code cleaner than original.

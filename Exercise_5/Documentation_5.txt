@@ -1,0 +1,11 @@
+SOLID principle(s) are being violated:
+
+Open/Closed Principle
+
+Design problem:
+
+The problem appears in the original GiveReward method of RewardSystem. It uses hardcoded string checks and an if/else chain to decide which reward to give. Because of this, every time a new reward type is needed, the existing RewardSystem class must be modified. This breaks OCP principle because the system is not open to extension. Instead of adding a new reward through a new class, the coder has to edit the same method again.
+
+Justification:
+
+This refactor introduces an IReward interface and separates each reward type into its own class: CoinsReward, ItemReward, and UnlockReward. RewardSystem now works with the abstraction IReward instead of checking string values directly. This solution is better because new reward types can be added by creating a new class that implements IReward, without modifying the existing RewardSystem. The design is cleaner than original one. 

@@ -1,0 +1,12 @@
+SOLID principle(s) are being violated:
+
+Single Responsibility Principle
+Open/Closed Principle
+
+Design problem:
+
+The original MatchSummary class is responsible for too many things at the same time. It stores the match data, calculates the performance metric, builds the summary text, and also exports the result in different formats. Because of this, the class has more than one responsibility and more than one reason to change. here is also an OCP problem in the export functionality. The export logic is hardcoded inside the MatchSummary class through ExportToJson() and ExportToXml(). If a new export format is needed later, the existing MatchSummary class must be modified again.
+
+Justification:
+
+The refactor separates the responsibilities into smaller classes. MatchData only stores the result data. PerformanceCalculator only calculates the performance value. MatchSummaryTextBuilder only builds the summary text. The exporters are separated through the IMatchExporter interface, and JsonMatchExporter and XmlMatchExporter implement that interface. This solution is better because each class now has one clear responsibility, which improves SRP. It also improves OCP because new export formats can be added by creating a new exporter class without modifying the existing classes. Also the code is also easier to read.

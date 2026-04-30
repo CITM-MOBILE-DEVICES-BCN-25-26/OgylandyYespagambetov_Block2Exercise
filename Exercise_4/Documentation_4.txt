@@ -1,0 +1,11 @@
+SOLID principle(s) are being violated:
+
+Interface Segregation Principle
+
+Design problem:
+
+The problem appears in the original IUIElement interface. It forces every UI element to implement OnClick(), OnHover(), and OnDrag(), even when some elements do not need all of these behaviors. Because of this, classes like InventoryButton and InventoryItemSlot end up throwing NotImplementedException for methods they do not actually support. This breaks ISP because classes should not be forced to depend on methods they do not use.
+
+Justification:
+
+The refactor splits the original IUIElement interface into three smaller interfaces: IClickable, IHoverable, and IDraggable. Each class now implements only the interfaces it really needs. InventoryButton implements IClickable and IHoverable, while InventoryItemSlot implements IHoverable and IDraggable. This is better because it removes unnecessary methods, avoids exception-throwing for unsupported behaviors.
